@@ -9,7 +9,11 @@ import sys
 def main():
     load_dotenv()
     args = sys.argv[1]
-    # verbose = sys.argv[2]
+
+    if not args:
+        print("Ai agent")
+        print("uv run main.py [prompt goes here]")
+        sys.exit(1)
 
     verbose_option = False
 
@@ -18,12 +22,6 @@ def main():
             verbose_option = True
     except IndexError:
         pass
-
-
-    if not args:
-        print("Ai agent")
-        print("uv run main.py [prompt goes here]")
-        sys.exit(1)
 
     api_key = os.environ.get("GEMINI_API_KEY")
     client = genai.Client(api_key=api_key)
@@ -35,9 +33,7 @@ def main():
     ]
 
 
-    response = client.models.generate_content(
-    model="gemini-2.0-flash-001", contents=messages,
-    )
+    response = client.models.generate_content(model="gemini-2.0-flash-001", contents=messages,)
 
 
     if verbose_option == True:
@@ -47,8 +43,6 @@ def main():
         print()
         print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
 
-
-    # print("Hello from ai-agent!")
     print()
     print(response.text)
     print()
