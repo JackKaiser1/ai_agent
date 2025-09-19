@@ -50,7 +50,7 @@ def main():
     
 
 
-print(get_files_info("calculator", "pkg"))
+print(get_files_info("calculator", "../"))
 # if __name__ == "__main__":
 #     main()
 
