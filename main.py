@@ -35,7 +35,6 @@ def main():
 
     response = client.models.generate_content(model="gemini-2.0-flash-001", contents=messages,)
 
-
     if verbose_option == True:
         print(f"User prompt: {user_prompt}")
         print()
