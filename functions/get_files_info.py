@@ -8,9 +8,6 @@ def get_files_info(working_directory, directory="."):
     if directory == ".":
         abs_dir = os.path.abspath(working_directory)
 
-    # print()
-    # print(abs_working_dir)
-
     abs_dir = os.path.abspath(os.path.join(working_directory, directory))
 
     if not abs_dir.startswith(abs_working_dir):
@@ -27,23 +24,3 @@ def get_files_info(working_directory, directory="."):
         location = os.path.join(abs_dir, content)
         content_str += f"- {content}: file_size={os.path.getsize(location)} bytes, is_dir={os.path.isdir(location)}\n"
     return content_str
-
-# print(get_files_info("functions", "."))
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# get_files_info(".")

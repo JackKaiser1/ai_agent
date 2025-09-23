@@ -26,7 +26,7 @@ schema_get_file_content = types.FunctionDeclaration(
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
-            "file": types.Schema(
+            "file_path": types.Schema(
                 type=types.Type.STRING,
                 description="The file to read contents from.",
             ),
@@ -35,19 +35,19 @@ schema_get_file_content = types.FunctionDeclaration(
 )
 
 # |write_files schema|
-schema_write_files = types.FunctionDeclaration(
-    name="write_files",
-    description="Overwrites the information in a specified file with the procivded content argument.  If the specified files does not exist, it is to be created, constrained to the working directory.",
+schema_write_file = types.FunctionDeclaration(
+    name="write_file",
+    description="Overwrites an existing file or writes to a new file if it does not exist, constrained to the working directory.",
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
-            "file": types.Schema(
+            "file_path": types.Schema(
                 type=types.Type.STRING,
                 description="The file to read and write contents from.",
             ),
             "content": types.Schema(
                 type=types.Type.STRING,
-                description="The content to write to the given file",
+                description="The content to write to a file as a string",
             ),
         },
     ),
@@ -60,9 +60,13 @@ schema_run_python_file = types.FunctionDeclaration(
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
-            "file": types.Schema(
+            "file_path": types.Schema(
                 type=types.Type.STRING,
                 description="The python file to execute.",
+            ),
+            "args": types.Schema(
+                type=types.Type.STRING,
+                description="The optional arguments to pass to the python code.",
             ),
         },
     ),

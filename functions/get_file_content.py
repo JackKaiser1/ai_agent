@@ -4,14 +4,7 @@ MAX_CHARS = 10_000
 
 def get_file_content(working_directory, file_path):
     abs_working_dir = os.path.abspath(working_directory)
-    # if file_path == ".":
-    #     abs_file_path = abs_working_dir
-
     abs_file_path = os.path.abspath(os.path.join(working_directory, file_path))
-    # print(abs_file_path)
-    # print()
-    # print(abs_working_dir)
-    # print(abs_file_path)
 
     if not abs_file_path.startswith(abs_working_dir):
         return f'Error: Cannot read "{file_path}" as it is outside the permitted working directory'
@@ -26,7 +19,7 @@ def get_file_content(working_directory, file_path):
 
     return file_content_str
 
-# print(get_file_content("functions", "textfile.txt"))
+
     
 
     

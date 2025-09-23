@@ -4,9 +4,8 @@ from google import genai
 from google.genai import types
 import sys
 from functions.get_files_info import get_files_info
-from functions.config import schema_get_files_info, schema_get_file_content, schema_run_python_file, schema_write_files
-
-
+from functions.config import schema_get_files_info, schema_get_file_content, schema_run_python_file, schema_write_file
+from functions.call_function import call_function
 
 def main():
     load_dotenv()
@@ -29,7 +28,7 @@ def main():
         function_declarations=[
             schema_get_files_info,
             schema_get_file_content,
-            schema_write_files,
+            schema_write_file,
             schema_run_python_file,
         ]
     )
@@ -71,9 +70,9 @@ def main():
         print()
         print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
 
-    if response.candidates[0].content.parts[0].function_call:
-        function_call = response.candidates[0].content.parts[0].function_call
-        print(f"Calling function: {function_call.name} ({function_call.args})")
+    if response.function_calls:
+        for function_call_part in response.function_calls:
+            call_function(function_call_part, verbose_option)
     else:
         print()
         print(response.text)
@@ -88,3 +87,16 @@ if __name__ == "__main__":
     main()
 
 
+
+
+
+
+
+
+
+  # if response.candidates[0].content.parts[0].function_call:
+    #     function_call = response.candidates[0].content.parts[0].function_call
+    #     call_function(function_call)
+    #     if verbose_option == True:
+    #         print(f"-> {response.parts[0].function_response.response}")
+    #     # print(f"Calling function: {function_call.name} ({function_call.args})")
