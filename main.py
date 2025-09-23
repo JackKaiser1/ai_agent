@@ -4,11 +4,36 @@ from google import genai
 from google.genai import types
 import sys
 from functions.get_files_info import get_files_info
+from functions.config import schema_get_files_info, schema_get_file_content, schema_run_python_file, schema_write_files
+
 
 
 def main():
     load_dotenv()
     args = sys.argv[1]
+
+    system_prompt = """
+    You are a helpful AI coding agent.
+
+    When a user asks a question or makes a request, make a function call plan. You can perform the following operations:
+
+    - List files and directories
+    - Read file contents
+    - Execute Python files with optional arguments
+    - Write or overwrite files
+
+    All paths you provide should be relative to the working directory. You do not need to specify the working directory in your function calls as it is automatically injected for security reasons.
+    """
+
+    available_functions = types.Tool(
+        function_declarations=[
+            schema_get_files_info,
+            schema_get_file_content,
+            schema_write_files,
+            schema_run_python_file,
+        ]
+    )
+
 
     if not args:
         print("Ai agent")
@@ -33,7 +58,11 @@ def main():
     ]
 
 
-    response = client.models.generate_content(model="gemini-2.0-flash-001", contents=messages,)
+    response = client.models.generate_content(
+        model="gemini-2.0-flash-001", 
+        contents=messages, 
+        config=types.GenerateContentConfig(tools=[available_functions], system_instruction=system_prompt)
+    )
 
     if verbose_option == True:
         print(f"User prompt: {user_prompt}")
@@ -42,15 +71,20 @@ def main():
         print()
         print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
 
-    print()
-    print(response.text)
-    print()
-    print(sys.argv)
+    if response.candidates[0].content.parts[0].function_call:
+        function_call = response.candidates[0].content.parts[0].function_call
+        print(f"Calling function: {function_call.name} ({function_call.args})")
+    else:
+        print()
+        print(response.text)
+        print()
+
+
     
 
 
-print(get_files_info("calculator", "../"))
-# if __name__ == "__main__":
-#     main()
+
+if __name__ == "__main__":
+    main()
 
 
