@@ -12,7 +12,6 @@ def call_function(function_call_part, verbose=False):
 
 
     working_directory = "calculator"
-    # func_args["working_directory"] = "./calculator"
 
     callable_func = {"get_files_info": get_files_info, 
                      "get_file_content": get_file_content, 

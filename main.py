@@ -62,13 +62,6 @@ def main():
             contents=messages, 
             config=types.GenerateContentConfig(tools=[available_functions], system_instruction=system_prompt)
         )
-            # if not response.text == None:
-            #     break
-
-
-        # for candidate in response.candidates:
-        #     messages.append(candidate.content)
-
 
         if verbose_option == True:
             print(f"User prompt: {user_prompt}")
@@ -81,7 +74,6 @@ def main():
             for candidate in response.candidates:
                 if candidate is None or candidate.content is None:
                     continue
-                # result = call_function(function_call_part, verbose_option)
                 messages.append(candidate.content)
 
         if response.function_calls:
@@ -95,7 +87,6 @@ def main():
             print(response.text)
             print()
             return
-            # print(messages)
 
 
     
@@ -105,17 +96,3 @@ def main():
 if __name__ == "__main__":
     main()
 
-
-
-
-
-
-
-
-
-  # if response.candidates[0].content.parts[0].function_call:
-    #     function_call = response.candidates[0].content.parts[0].function_call
-    #     call_function(function_call)
-    #     if verbose_option == True:
-    #         print(f"-> {response.parts[0].function_response.response}")
-    #     # print(f"Calling function: {function_call.name} ({function_call.args})")
