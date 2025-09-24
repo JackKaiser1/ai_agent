@@ -20,13 +20,13 @@ def call_function(function_call_part, verbose=False):
                      "run_python_file": run_python_file}
 
     if func_name == "get_files_info":
-        result = print(get_files_info(working_directory, **func_args))
+        result = get_files_info(working_directory, **func_args)
     if func_name == "get_file_content":
-        result = print(get_file_content(working_directory, **func_args))
+        result = get_file_content(working_directory, **func_args)
     if func_name == "write_file":
-        result = print(write_file(working_directory, **func_args))
+        result = write_file(working_directory, **func_args)
     if func_name == "run_python_file":
-        result = print(run_python_file(working_directory, **func_args))    
+        result = run_python_file(working_directory, **func_args)
     if not func_name in callable_func.keys():
         return types.Content(
         role="tool",

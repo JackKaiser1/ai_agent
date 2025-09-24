@@ -21,7 +21,7 @@ def main():
     - Execute Python files with optional arguments
     - Write or overwrite files
 
-    All paths you provide should be relative to the working directory. You do not need to specify the working directory in your function calls as it is automatically injected for security reasons.
+    All paths you provide should be relative to the working directory. The working directory will be "calculator".  You will also have access to the sub directory "pkg".  You do not need to specify the working directory in your function calls as it is automatically injected for security reasons.
     """
 
     available_functions = types.Tool(
@@ -56,27 +56,46 @@ def main():
         types.Content(role="user", parts=[types.Part(text=user_prompt)]),
     ]
 
+    for i in range(0, 20):
+        response = client.models.generate_content(
+            model="gemini-2.0-flash-001", 
+            contents=messages, 
+            config=types.GenerateContentConfig(tools=[available_functions], system_instruction=system_prompt)
+        )
+            # if not response.text == None:
+            #     break
 
-    response = client.models.generate_content(
-        model="gemini-2.0-flash-001", 
-        contents=messages, 
-        config=types.GenerateContentConfig(tools=[available_functions], system_instruction=system_prompt)
-    )
 
-    if verbose_option == True:
-        print(f"User prompt: {user_prompt}")
-        print()
-        print(f"Prompt tokens: {response.usage_metadata.prompt_token_count}")
-        print()
-        print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
+        # for candidate in response.candidates:
+        #     messages.append(candidate.content)
 
-    if response.function_calls:
-        for function_call_part in response.function_calls:
-            call_function(function_call_part, verbose_option)
-    else:
-        print()
-        print(response.text)
-        print()
+
+        if verbose_option == True:
+            print(f"User prompt: {user_prompt}")
+            print()
+            print(f"Prompt tokens: {response.usage_metadata.prompt_token_count}")
+            print()
+            print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
+
+        if response.candidates:
+            for candidate in response.candidates:
+                if candidate is None or candidate.content is None:
+                    continue
+                # result = call_function(function_call_part, verbose_option)
+                messages.append(candidate.content)
+
+        if response.function_calls:
+            for function_call_part in response.function_calls:
+                result = call_function(function_call_part, verbose_option)
+                messages.append(result)
+                
+
+        else:
+            print()
+            print(response.text)
+            print()
+            return
+            # print(messages)
 
 
     
